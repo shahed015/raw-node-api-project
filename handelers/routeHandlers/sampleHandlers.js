@@ -2,13 +2,13 @@
 // Sample Hndlers
 
 // module scaffolding
-const hndler = {};
+const handler = {};
 
-hndler.sampleHndler = (requestProperties, callback) => {
+handler.sampleHandler = (requestProperties, callback) => {
   console.log(requestProperties);
   callback(200, {
     message: "This is a sample url",
   });
 };
 
-module.exports = hndler;
+module.exports = handler;

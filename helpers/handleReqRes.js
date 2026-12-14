@@ -3,13 +3,12 @@ const url = require("url");
 const { StringDecoder } = require("string_decoder");
 const routes = require("../routes");
 const {
-  notFoundHndler,
+  notFoundHandler,
 } = require("../handelers/routeHandlers/notFoundHandler");
-const { json } = require("stream/consumers");
 
-const hndler = {};
+const handler = {};
 
-hndler.hndleReqRes = (req, res) => {
+handler.handleReqRes = (req, res) => {
   // req hndle
   // get the url and parse it
   const parsUrl = url.parse(req.url, true);
@@ -33,7 +32,7 @@ hndler.hndleReqRes = (req, res) => {
 
   const chosenHandler = routes[trimmedPath]
     ? routes[trimmedPath]
-    : notFoundHndler;
+    : notFoundHandler;
 
   chosenHandler(requestProperties, (statusCode, payload) => {
     statusCode = typeof statusCode === "number" ? statusCode : 500;
@@ -59,4 +58,4 @@ hndler.hndleReqRes = (req, res) => {
   });
 };
 
-module.exports = hndler;
+module.exports = handler;
