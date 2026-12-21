@@ -1,9 +1,9 @@
 /////////////////////////////////////////////////////
 // Application Routes
-const { sampleHndler } = require("./handelers/routeHandlers/sampleHandlers");
+const { sampleHandler } = require("./handelers/routeHandlers/sampleHandlers");
 
 const routes = {
-  sample: sampleHndler,
+  sample: sampleHandler,
 };
 
 module.exports = routes;

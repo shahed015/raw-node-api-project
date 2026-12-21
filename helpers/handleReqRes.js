@@ -43,17 +43,16 @@ handler.handleReqRes = (req, res) => {
 
     chosenHandler(requestProperties, (statusCode, payload) => {
       statusCode = typeof statusCode === "number" ? statusCode : 500;
-      payload = typeof payload === "object" ? payload : {};
+      // payload = typeof payload === "object" ? payload : {};
+      payload = typeof payload === "object" && payload !== null ? payload : {};
 
       const payloadString = JSON.stringify(payload);
 
       // return the final response
+      res.setHeader("Content-Type", "application/json");
       res.writeHead(statusCode);
       res.end(payloadString);
     });
-
-    // res hndle
-    res.end("heyy zairaaa");
   });
 };
 
