@@ -5,7 +5,7 @@ const routes = require("../routes");
 const {
   notFoundHandler,
 } = require("../handelers/routeHandlers/notFoundHandler");
-
+const { parseJSON } = require("../helpers/utils");
 const handler = {};
 
 handler.handleReqRes = (req, res) => {
@@ -40,6 +40,8 @@ handler.handleReqRes = (req, res) => {
 
   req.on("end", () => {
     realData += decoder.end();
+
+    requestProperties.body = parseJSON(realData);
 
     chosenHandler(requestProperties, (statusCode, payload) => {
       statusCode = typeof statusCode === "number" ? statusCode : 500;
